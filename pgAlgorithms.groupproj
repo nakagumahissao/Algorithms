@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{89B2E5DA-2F17-4525-A4DC-3B736A5603FE}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Algorithms.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="E:\AlgorithmsExample.cbproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Algorithms">
+        <MSBuild Projects="Algorithms.dproj"/>
+    </Target>
+    <Target Name="Algorithms:Clean">
+        <MSBuild Projects="Algorithms.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Algorithms:Make">
+        <MSBuild Projects="Algorithms.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="AlgorithmsExample">
+        <MSBuild Projects="E:\AlgorithmsExample.cbproj"/>
+    </Target>
+    <Target Name="AlgorithmsExample:Clean">
+        <MSBuild Projects="E:\AlgorithmsExample.cbproj" Targets="Clean"/>
+    </Target>
+    <Target Name="AlgorithmsExample:Make">
+        <MSBuild Projects="E:\AlgorithmsExample.cbproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Algorithms;AlgorithmsExample"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Algorithms:Clean;AlgorithmsExample:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Algorithms:Make;AlgorithmsExample:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
