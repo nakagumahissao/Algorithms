@@ -1,0 +1,23 @@
+#include <vcl.h>
+#include <tchar.h>
+#include <algorithm>
+#include <iostream>
+#include <string>
+
+void show(int n)
+{
+    std::cout << "n = " << n << std::endl;
+}
+
+int _tmain(int argc, _TCHAR* argv[])
+{
+    std::vector<int> v(3, 30);
+
+    v[0] = 10;
+    v[1] = 15;
+
+    std::for_each(v.begin(), v.end(), show);
+
+    std::string s;
+    std::cin >> s;
+}

@@ -1,0 +1,36 @@
+#include <vcl.h>
+#include <tchar.h>
+#include <algorithm>
+#include <iostream>
+#include <string>
+
+void show(int n)
+{
+    std::cout << "n = " << n << std::endl;
+}
+
+int _tmain(int argc, _TCHAR* argv[])
+{
+    std::vector<int> v(10, 30);
+
+    for (int i = 0; i < 10; i++) {
+        v[i] = i * 10;
+    }
+
+    std::for_each(v.begin(), v.end(), show);
+
+    // Using find
+    for (int i; i < 10; i++) {
+    	if (std::find(v.begin(), v.end(), 30) == v.end())
+        {
+        	std::cout << "30 was not found" << std::endl;
+        }
+        else
+        {
+        	std::cout << "Found 30 at " << i << std::endl;
+        }
+    }
+
+    std::string s;
+    std::cin >> s;
+}

@@ -1,0 +1,56 @@
+#include <vcl.h>
+#include <tchar.h>
+#include <algorithm>
+#include <iostream>
+#include <string>
+
+void show(int n)
+{
+    std::cout << "n = " << n << std::endl;
+}
+
+bool is_greater_than_50(auto n)
+{
+    return (n > 50 ? return true : return false);
+}
+
+int _tmain(int argc, _TCHAR* argv[])
+{
+    std::vector<int> v(10, 30);
+
+    for (int i = 0; i < 10; i++) {
+        v[i] = (10 - i) * 10;
+    }
+
+    std::for_each(v.begin(), v.end(), show);
+
+    std::cout << std::endl;
+
+    // Using find
+    for (const int toFind : {110, 30, 60, 50}) {
+    	if (std::find(v.begin(), v.end(), toFind) == v.end())
+        {
+        	std::cout << toFind << " was not found" << std::endl;
+        }
+        else
+        {
+        	std::cout << "Found " << toFind << std::endl;
+        }
+    }
+
+    // Using Sort
+    std::cout << std::endl;
+    std::cout << "Sorted List:" << std::endl;
+    std::vector<int> SortedResults = v;
+    std::sort(SortedResults.begin(), SortedResults.end());
+    std::for_each(SortedResults.begin(), SortedResults.end(), show);
+
+    std::cout << std::endl;
+    std::cout << "Counts if value is greater than 50:" << std::endl;
+
+    int t = std::count_if(v.begin(), v.end(), is_greater_than_50());
+    std::cout << "Quantity found: " << t << std::endl;
+
+    std::string s;
+    std::cin >> s;
+}
